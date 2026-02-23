@@ -1,30 +1,25 @@
-public class UseCase9PalindromeCheckerApp {
+public class UseCase10PalindromeCheckerApp {
 
     public static void main(String[] args) {
 
-        String word = "racecar";
+        String input = "A man a plan a canal Panama";
 
-        System.out.println("Recursive Palindrome Checker");
-        System.out.println("Word: " + word);
+        System.out.println("Case-Insensitive & Space-Ignored Palindrome Checker");
+        System.out.println("Original Input: " + input);
 
-        if (isPalindrome(word, 0, word.length() - 1)) {
-            System.out.println(word + " is a Palindrome.");
-        } else {
-            System.out.println(word + " is NOT a Palindrome.");
+        // Normalize string
+        String normalized = input.replaceAll("\\s+", "").toLowerCase();
+
+        String reversed = "";
+
+        for (int i = normalized.length() - 1; i >= 0; i--) {
+            reversed += normalized.charAt(i);
         }
-    }
 
-    public static boolean isPalindrome(String str, int start, int end) {
-
-        // Base condition
-        if (start >= end)
-            return true;
-
-        // Compare characters
-        if (str.charAt(start) != str.charAt(end))
-            return false;
-
-        // Recursive call
-        return isPalindrome(str, start + 1, end - 1);
+        if (normalized.equals(reversed)) {
+            System.out.println("It is a Palindrome.");
+        } else {
+            System.out.println("It is NOT a Palindrome.");
+        }
     }
 }
