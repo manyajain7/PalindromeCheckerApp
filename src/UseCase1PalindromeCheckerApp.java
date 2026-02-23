@@ -8,5 +8,7 @@ public class UseCase1PalindromeCheckerApp {
         System.out.println("Version: 1.0");
         System.out.println("Welcome to the Application!");
         System.out.println("Application started successfully.");
+
+
     }
 }
