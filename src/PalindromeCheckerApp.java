@@ -93,6 +93,7 @@ public class UseCase12PalindromeCheckerApp {
 
         System.out.println(result ? "Palindrome" : "Not Palindrome");
 
+
         scanner.close();
     }
 }
