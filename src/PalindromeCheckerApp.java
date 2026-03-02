@@ -1,14 +1,16 @@
 import java.util.*;
 
-// Strategy Interface
-interface PalindromeStrategy {
-    boolean check(String input);
-}
+public class UseCase13PalindromeCheckerApp {
 
-// Stack Strategy
-class StackStrategy implements PalindromeStrategy {
+    // Method 1: Using StringBuilder reverse
+    public static boolean reverseMethod(String input) {
+        String processed = input.replaceAll("\\s+", "").toLowerCase();
+        String reversed = new StringBuilder(processed).reverse().toString();
+        return processed.equals(reversed);
+    }
 
-    public boolean check(String input) {
+    // Method 2: Using Stack
+    public static boolean stackMethod(String input) {
 
         String processed = input.replaceAll("\\s+", "").toLowerCase();
         Stack<Character> stack = new Stack<>();
@@ -22,77 +24,29 @@ class StackStrategy implements PalindromeStrategy {
 
         return true;
     }
-}
-
-// Deque Strategy
-class DequeStrategy implements PalindromeStrategy {
-
-    public boolean check(String input) {
-
-        String processed = input.replaceAll("\\s+", "").toLowerCase();
-        Deque<Character> deque = new LinkedList<>();
-
-        for (char c : processed.toCharArray())
-            deque.add(c);
-
-        while (deque.size() > 1)
-            if (!deque.pollFirst().equals(deque.pollLast()))
-                return false;
-
-        return true;
-    }
-}
-
-// Context Class
-class PalindromeContext {
-
-    private PalindromeStrategy strategy;
-
-    public PalindromeContext(PalindromeStrategy strategy) {
-        this.strategy = strategy;
-    }
-
-    public boolean execute(String input) {
-        return strategy.check(input);
-    }
-}
-
-public class UseCase12PalindromeCheckerApp {
 
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
 
-        System.out.println("=== Palindrome Checker App (UC12 - Strategy Pattern) ===");
+        System.out.println("=== Palindrome Checker App (UC13 - Performance Comparison) ===");
         System.out.print("Enter a string: ");
         String input = scanner.nextLine();
 
-        System.out.println("Choose Strategy:");
-        System.out.println("1. Stack");
-        System.out.println("2. Deque");
+        long start1 = System.nanoTime();
+        boolean result1 = reverseMethod(input);
+        long end1 = System.nanoTime();
 
-        int choice = scanner.nextInt();
+        long start2 = System.nanoTime();
+        boolean result2 = stackMethod(input);
+        long end2 = System.nanoTime();
 
-        PalindromeStrategy strategy;
+        System.out.println("\nResults:");
+        System.out.println("Reverse Method: " + result1);
+        System.out.println("Time Taken: " + (end1 - start1) + " ns");
 
-        switch (choice) {
-            case 1:
-                strategy = new StackStrategy();
-                break;
-            case 2:
-                strategy = new DequeStrategy();
-                break;
-            default:
-                System.out.println("Invalid choice. Using Stack by default.");
-                strategy = new StackStrategy();
-        }
-
-        PalindromeContext context = new PalindromeContext(strategy);
-
-        boolean result = context.execute(input);
-
-        System.out.println(result ? "Palindrome" : "Not Palindrome");
-
+        System.out.println("\nStack Method: " + result2);
+        System.out.println("Time Taken: " + (end2 - start2) + " ns");
 
         scanner.close();
     }
