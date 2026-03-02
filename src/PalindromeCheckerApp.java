@@ -1,25 +1,51 @@
-public class UseCase10PalindromeCheckerApp {
+import java.util.Scanner;
+import java.util.Stack;
+
+// Palindrome service class (Encapsulation + SRP)
+class PalindromeChecker {
+
+    // Public method to check palindrome
+    public boolean checkPalindrome(String input) {
+
+        if (input == null)
+            return false;
+
+        String processed = input.replaceAll("\\s+", "").toLowerCase();
+
+        Stack<Character> stack = new Stack<>();
+
+        for (char c : processed.toCharArray()) {
+            stack.push(c);
+        }
+
+        for (char c : processed.toCharArray()) {
+            if (c != stack.pop())
+                return false;
+        }
+
+        return true;
+    }
+}
+
+public class UseCase11PalindromeCheckerApp {
 
     public static void main(String[] args) {
 
-        String input = "A man a plan a canal Panama";
+        Scanner scanner = new Scanner(System.in);
 
-        System.out.println("Case-Insensitive & Space-Ignored Palindrome Checker");
-        System.out.println("Original Input: " + input);
+        System.out.println("=== Palindrome Checker App (UC11) ===");
+        System.out.print("Enter a string: ");
+        String input = scanner.nextLine();
 
-        // Normalize string
-        String normalized = input.replaceAll("\\s+", "").toLowerCase();
+        PalindromeChecker checker = new PalindromeChecker();
 
-        String reversed = "";
+        boolean result = checker.checkPalindrome(input);
 
-        for (int i = normalized.length() - 1; i >= 0; i--) {
-            reversed += normalized.charAt(i);
-        }
+        if (result)
+            System.out.println("Result: It is a Palindrome.");
+        else
+            System.out.println("Result: Not a Palindrome.");
 
-        if (normalized.equals(reversed)) {
-            System.out.println("It is a Palindrome.");
-        } else {
-            System.out.println("It is NOT a Palindrome.");
-        }
+        scanner.close();
     }
 }
